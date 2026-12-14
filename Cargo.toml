@@ -1,3 +1,3 @@
 [workspace]
-members = ["crates/iv-core", "crates/iv-security"]
+members = ["crates/iv-core", "crates/iv-security", "crates/iv-pe"]
 resolver = "2"

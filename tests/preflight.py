@@ -15,12 +15,12 @@ def toml(path):
 
 class SourceInventory(unittest.TestCase):
     def test_exact_local_graph(self):
-        names = ["iv-core", "iv-security"]
+        names = ["iv-core", "iv-security", "iv-pe"]
         members = [f"crates/{name}" for name in names]
         self.assertEqual(toml(ROOT / "Cargo.toml"),
                          {"workspace": {"members": members, "resolver": "2"}})
         packages = [{"name": name, "version": "0.0.0"} for name in names]
-        self.assertEqual(toml(ROOT / "Cargo.lock"), {"version": 3, "package": packages})
+        self.assertEqual(toml(ROOT / "Cargo.lock"), {"version": 4, "package": sorted(packages, key=lambda p: p["name"])})
         for path, package in zip(members, packages, strict=True):
             self.assertEqual(toml(ROOT / path / "Cargo.toml"),
                              {"package": dict(package, edition="2021", publish=False)})
