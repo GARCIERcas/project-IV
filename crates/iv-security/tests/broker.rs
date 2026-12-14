@@ -3,7 +3,7 @@ use iv_security::policy::{Capability::Ipc, Policy};
 
 fn session() -> Session {
     let policy = Policy::new(&[(Ipc, 5), (Ipc, 6)]).unwrap();
-    Session::new(1.try_into().unwrap(), 2.try_into().unwrap(), policy)
+    Session::new(1u64.try_into().unwrap(), 2u64.try_into().unwrap(), policy)
 }
 
 fn frame(op: u8, fields: [u64; 5]) -> Vec<u8> {
@@ -80,4 +80,15 @@ fn quota_is_per_session_and_close_is_terminal() {
     let mut fresh = session();
     fresh.close();
     assert_eq!(fresh.receive(&frame(1, [1, 2, 1, 5, 1])), Err(Error::Closed));
+}
+
+#[test]
+fn wire_fixture_matches_independent_encoding() {
+    let encoded = include_str!("fixtures/reserve.hex").trim_end();
+    let bytes: Vec<u8> = (0..encoded.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&encoded[i..i + 2], 16).unwrap())
+        .collect();
+    assert_eq!(frame(1, [1, 2, 1, 5, 1]), bytes);
+    assert_eq!(session().receive(&bytes), Ok(Event::Reserved(1)));
 }

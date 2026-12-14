@@ -81,7 +81,7 @@ fn list(text: &str) -> Result<Vec<&str>, Error> {
     if text == "-" {
         return Ok(Vec::new());
     }
-    let mut items = Vec::new();
+    let mut items: Vec<&str> = Vec::new();
     for item in text.split(',') {
         if items.len() >= MAX_COMPONENTS {
             return Err(Error::Size);
@@ -202,7 +202,7 @@ pub fn validate<'a>(
         return Err(Error::Relationship);
     }
     let mut graph = BTreeMap::new();
-    let mut previous = None;
+    let mut previous: Option<&str> = None;
     for c in &parsed.components {
         check_component(c)?;
         if graph.insert(c.id, &c.dependencies).is_some() {
@@ -227,7 +227,7 @@ pub fn validate<'a>(
             incoming.insert(dep);
         }
     }
-    let mut done = BTreeSet::new();
+    let mut done: BTreeSet<&str> = BTreeSet::new();
     while done.len() != graph.len() {
         let before = done.len();
         for (&id, deps) in &graph {
@@ -240,7 +240,7 @@ pub fn validate<'a>(
         }
     }
     if !graph.contains_key("probe")
-        || graph.keys().any(|id| (*id == "probe") == incoming.contains(id))
+        || graph.keys().any(|&id| (id == "probe") == incoming.contains(id))
     {
         return Err(Error::Relationship);
     }
