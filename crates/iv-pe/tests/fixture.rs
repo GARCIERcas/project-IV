@@ -187,3 +187,57 @@ fn reject_invalid_relocation_types_ranges_and_overlapping_targets() {
         assert!(inspect(&bad).is_err(), "{value}");
     }
 }
+
+#[test]
+fn inventory_compares_names_and_ordinals_without_binding() {
+    use iv_pe::compat::{compare, Error as InventoryError, Finding::*};
+    use iv_pe::{Export, Import, Symbol, Target};
+    let mut consumer = inspect(&sample()).unwrap();
+    let mut provider = inspect(&sample()).unwrap();
+    provider.is_dll = true;
+    provider.module = Some("math.dll".into());
+    provider.exports = vec![
+        Export {
+            ordinal: 32,
+            name: Some("Sum".into()),
+            target: Target::Address(4096),
+        },
+        Export {
+            ordinal: 33,
+            name: None,
+            target: Target::Forwarder("other.Sum".into()),
+        },
+    ];
+    consumer.imports = [
+        Symbol::Name {
+            hint: 999,
+            name: "Sum".into(),
+        },
+        Symbol::Name {
+            hint: 32,
+            name: "sum".into(),
+        },
+        Symbol::Ordinal(32),
+        Symbol::Ordinal(33),
+        Symbol::Ordinal(34),
+    ]
+    .into_iter()
+    .map(|symbol| Import {
+        library: "MATH.DLL".into(),
+        symbol,
+    })
+    .collect();
+    assert_eq!(
+        compare(&consumer, &[&provider]).unwrap(),
+        [Present, MissingSymbol, Present, Forwarded, MissingSymbol]
+    );
+    assert_eq!(compare(&consumer, &[]).unwrap(), [MissingModule; 5]);
+    assert_eq!(
+        compare(&consumer, &[&provider, &provider]),
+        Err(InventoryError::DuplicateModule)
+    );
+    assert_eq!(
+        compare(&consumer, &[&consumer]),
+        Err(InventoryError::NotLibrary)
+    );
+}

@@ -2,6 +2,7 @@
 //! Never map files or interpret the output as authorization to run an image.
 #![forbid(unsafe_code)]
 pub mod coff;
+pub mod compat;
 mod directories;
 pub use directories::{Export, Import, Symbol, Target};
 

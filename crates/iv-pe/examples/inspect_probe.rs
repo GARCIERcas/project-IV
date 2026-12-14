@@ -41,6 +41,9 @@ fn main() -> std::io::Result<()> {
     assert_eq!(dll.exports[0].name.as_deref(), Some("iv_double"));
     assert_eq!(dll.exports[0].target, Target::Address(4096));
     let exe = image("consumer.exe")?;
+    use iv_pe::compat::{compare, Finding};
+    assert_eq!(compare(&exe, &[&dll]).unwrap(), [Finding::Present]);
+    assert_eq!(compare(&exe, &[]).unwrap(), [Finding::MissingModule]);
     assert_eq!(exe.imports.len(), 1);
     let import = &exe.imports[0];
     assert_eq!(dll.module.as_ref(), Some(&import.library));
