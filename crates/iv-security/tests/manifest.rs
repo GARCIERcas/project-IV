@@ -18,9 +18,12 @@ fn positive_control_preserves_exact_bytes() {
 
 #[test]
 fn reject_each_missing_or_repeated_field() {
-    for line in GOOD.split_inclusive('\n') {
+    let lines: Vec<_> = GOOD.split_inclusive('\n').collect();
+    for (index, line) in lines.iter().enumerate() {
         for replacement in [String::new(), line.repeat(2), "unknown=x\n".to_owned()] {
-            assert!(review(&GOOD.replacen(line, &replacement, 1)).is_err(), "{line}");
+            let mut mutated = lines.clone();
+            mutated[index] = &replacement;
+            assert!(review(&mutated.concat()).is_err(), "{line}");
         }
     }
     assert!(review(&format!("{GOOD}extra=1\n")).is_err());
@@ -70,10 +73,12 @@ fn reject_bad_values() {
 #[test]
 fn reject_outside_window_and_rollback() {
     for time in [99, 200, 201] {
-        assert_eq!(validate(parse(GOOD.as_bytes()).unwrap(), time, 7, EDGES).unwrap_err(), Error::Time);
+        let parsed = parse(GOOD.as_bytes()).unwrap();
+        assert_eq!(validate(parsed, time, 7, EDGES).unwrap_err(), Error::Time);
     }
     for floor in [0, 8] {
-        assert_eq!(validate(parse(GOOD.as_bytes()).unwrap(), 150, floor, EDGES).unwrap_err(), Error::Rollback);
+        let parsed = parse(GOOD.as_bytes()).unwrap();
+        assert_eq!(validate(parsed, 150, floor, EDGES).unwrap_err(), Error::Rollback);
     }
 }
 

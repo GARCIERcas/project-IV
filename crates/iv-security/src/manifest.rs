@@ -103,7 +103,10 @@ fn field<'a>(
     lines: &mut impl Iterator<Item = &'a str>,
     key: &'static str,
 ) -> Result<&'a str, Error> {
-    let (name, value) = lines.next().and_then(|s| s.split_once('=')).ok_or(Error::Field(key))?;
+    let (name, value) = lines
+        .next()
+        .and_then(|s| s.split_once('='))
+        .ok_or(Error::Field(key))?;
     if name != key || value.is_empty() || value.contains('=') {
         return Err(Error::Field(key));
     }
@@ -153,7 +156,15 @@ pub fn parse(bytes: &[u8]) -> Result<Parsed<'_>, Error> {
     if components.is_empty() {
         return Err(Error::Field("id"));
     }
-    Ok(Parsed { bytes, release, generation, start, end, key, components })
+    Ok(Parsed {
+        bytes,
+        release,
+        generation,
+        start,
+        end,
+        key,
+        components,
+    })
 }
 
 fn check_component(c: &Component<'_>) -> Result<(), Error> {
@@ -243,9 +254,11 @@ pub fn validate<'a>(
             return Err(Error::Cycle);
         }
     }
-    if !graph.contains_key("probe")
-        || graph.keys().any(|&id| (id == "probe") == incoming.contains(id))
-    {
+    if !graph.contains_key("probe") || incoming.contains("probe") {
+        return Err(Error::Relationship);
+    }
+    // A finite DAG with one source has no unreachable components.
+    if incoming.len() + 1 != graph.len() {
         return Err(Error::Relationship);
     }
     Ok(Reviewed(parsed))
