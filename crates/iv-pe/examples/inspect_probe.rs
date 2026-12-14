@@ -29,6 +29,7 @@ fn image(name: &str) -> std::io::Result<iv_pe::Image> {
 }
 
 fn main() -> std::io::Result<()> {
+    inspect_object()?;
     let probe = image("probe.exe")?;
     assert_eq!(probe.entry_rva, 4096);
     assert_eq!(probe.sections.len(), 1);
@@ -53,5 +54,25 @@ fn main() -> std::io::Result<()> {
     assert_eq!(exe.dir64, [8192]);
     assert_eq!(exe.exports[0].name.as_deref(), Some("IV_REFERENCE"));
     assert_eq!(exe.exports[0].target, Target::Address(exe.dir64[0]));
+    Ok(())
+}
+
+fn inspect_object() -> std::io::Result<()> {
+    use iv_pe::coff::{inspect, Kind};
+    let bytes = read("consumer.obj")?;
+    let object = inspect(&bytes).unwrap();
+    assert!(object
+        .relocations
+        .iter()
+        .any(|r| r.kind == Kind::Addr64 && object.symbols[&r.symbol_index] == "iv_double"));
+    for end in 0..bytes.len() {
+        assert!(inspect(&bytes[..end]).is_err());
+    }
+    println!(
+        "consumer.obj: {} primary symbols, {} relocations, {} truncations rejected",
+        object.symbols.len(),
+        object.relocations.len(),
+        bytes.len()
+    );
     Ok(())
 }

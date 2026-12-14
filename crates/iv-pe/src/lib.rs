@@ -1,6 +1,7 @@
 //! Read-only metadata inspection for Project IV's synthetic AMD64 PE32+ subset.
 //! Never map files or interpret the output as authorization to run an image.
 #![forbid(unsafe_code)]
+pub mod coff;
 mod directories;
 pub use directories::{Export, Import, Symbol, Target};
 
