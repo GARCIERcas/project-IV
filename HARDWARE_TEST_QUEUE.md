@@ -12,5 +12,7 @@ H05 | Single and asymmetric multi-CCD Ryzen X3D | group-aware L3 sharing, eligib
 H06 | Default scheduling vs bounded stealing, layout and reversible CPU Sets | identical output, restoration after cancellation, contention, clock, thermal, migration and frame-time distributions
 H07 | NVMe, DirectStorage and GPU decode under pressure | matching tile digests, cancellation, bandwidth, VRAM and RAM peaks, no stale publication
 H08 | Combined audio, controllers and GPU load | routing, focus changes, hotplug, underruns, input latency, no expansion of privileges
+H09 | RTX 50 tile_max dispatch | compare shared and supported WaveOps variants against iv_graphics::reference at 1, 127, 128, 129 and 65535 × 128 samples. Check readback before slot release
+H10 | X3D staging | measure contention and cross-domain reuse using verified L3 relationships, unchanged default scheduling and identical inputs
 
 A cloud build cannot close any row. Mark unsupported capabilities explicitly and keep them off.

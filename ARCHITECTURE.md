@@ -1,6 +1,6 @@
 # Project IV system boundaries
 
-Windows 11 x64 target. The workspace contains iv-core, iv-security and iv-pe. The process and device contracts below remain design targets. No executable loader exists.
+Windows 11 x64 target. The workspace contains iv-core, iv-security, iv-pe and iv-graphics. The process and device contracts below remain design targets. No executable loader exists.
 
 ## Proposed data flow
 

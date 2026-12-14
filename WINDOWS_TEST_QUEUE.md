@@ -12,5 +12,7 @@ W05 | Separate disposable lab, after authenticated bootstrap | reject stale, sub
 W06 | Separate lab, [V3/V4 matrix](ISOLATION_TEST_MATRIX.md) | verify token, ACL, synthetic deny controls, job lifetime, quotas, inherited handles, descendant and network denial with independent monitoring
 W07 | Separate lab, file and IPC races | no leakage across sessions, no write via alias or replacement, teardown removes all synthetic work
 W08 | Independent Windows builder | compare unsigned outputs, diagnose every hash difference
+W09 | Native ABI and PE control | compare x64 callback, aggregate return and compiler-produced stack metadata with MSVC on independent fixtures
+W10 | D3D12 reference device | validate tile_max root bindings and buffer state transitions with debug-layer diagnostics and CPU oracle before hardware runs
 
 Physical device work is in [the hardware queue](HARDWARE_TEST_QUEUE.md). Keep game execution disabled.

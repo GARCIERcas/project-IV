@@ -1,6 +1,6 @@
 # Dependency admission and supply chain
 
-Current Cargo graph consists of iv-core, iv-security and iv-pe 0.0.0, local and unpublished. No external Cargo dependencies, build scripts or vendored binaries. See BUILD.md for tool provenance.
+Current Cargo graph consists of iv-core, iv-security, iv-pe and iv-graphics 0.0.0, local and unpublished. No external Cargo dependencies, build scripts or vendored binaries. See BUILD.md for tool provenance.
 
 ## Required ledger row for each direct, transitive, build and runtime input
 

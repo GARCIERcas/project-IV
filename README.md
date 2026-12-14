@@ -4,7 +4,7 @@ Independent compatibility research for Windows 11 x64, NVIDIA Blackwell and AMD 
 
 **GTA VI execution is BLOCKED.** [The evidence gate](FEASIBILITY.md) has no verified title-specific authorization or execution contract. No game, launcher, emulator, graphics backend or sandbox is delivered. ProjectIV.exe is the future launcher name. The scope excludes general-purpose Xbox emulation.
 
-Cloud development includes a Rust security library, an in-memory broker, a bounded PE32+ inspector and synthetic systems probes. [Run offline checks](BUILD.md). Native Windows and device work remains in the [Windows queue](WINDOWS_TEST_QUEUE.md) and [hardware queue](HARDWARE_TEST_QUEUE.md). Formal clean-room separation is UNVERIFIED.
+Cloud development includes a Rust security library, an in-memory broker, a bounded PE/COFF inspector, synthetic ABI and staging probes, and a CPU-side D3D12 dispatch planner with offline HLSL checks. [Run offline checks](BUILD.md). Native Windows and device work remains in the [Windows queue](WINDOWS_TEST_QUEUE.md) and [hardware queue](HARDWARE_TEST_QUEUE.md). Formal clean-room separation is UNVERIFIED.
 
 ## Review path
 
