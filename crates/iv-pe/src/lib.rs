@@ -1,6 +1,8 @@
 //! Read-only metadata inspection for Project IV's synthetic AMD64 PE32+ subset.
 //! Never map files or interpret the output as authorization to run an image.
 #![forbid(unsafe_code)]
+mod directories;
+pub use directories::{Export, Import, Symbol, Target};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {
@@ -13,10 +15,21 @@ pub enum Error {
     Bounds,
     Overlap,
     Entry,
+    Directory,
+    Import,
+    Export,
+    Relocation,
+    Name,
+    Limit,
 }
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Image {
+    pub is_dll: bool,
+    pub module: Option<String>,
+    pub imports: Vec<Import>,
+    pub exports: Vec<Export>,
+    pub dir64: Vec<u32>,
     pub image_base: u64,
     pub image_size: u32,
     pub entry_rva: u32,
@@ -59,7 +72,7 @@ fn extent(start: u32, len: u32, limit: u32) -> Result<u32, Error> {
         .ok_or(Error::Bounds)
 }
 
-/// Accept only fixed-alignment console fixtures with no data directories.
+/// Fixed-alignment AMD64 console fixtures and DLLs.
 /// Bound input before reading it into memory. See Microsoft PE Format (M1).
 pub const MAX_BYTES: usize = 16 * 1024 * 1024;
 
@@ -79,12 +92,11 @@ pub fn inspect(data: &[u8]) -> Result<Image, Error> {
     let optional = pe + 24;
     let flags = bytes.word(pe + 22)?;
     if bytes.word(pe + 4)? != 0x8664
-        || flags & 0x2002 != 2
+        || flags & 2 == 0
         || bytes.word(pe + 20)? != 240
         || bytes.word(optional)? != 0x20b
         || bytes.word(optional + 68)? != 3
         || bytes.dword(optional + 108)? != 16
-        || bytes.read::<128>(optional + 112)? != [0; 128]
     {
         return Err(Error::Unsupported);
     }
@@ -106,13 +118,23 @@ pub fn inspect(data: &[u8]) -> Result<Image, Error> {
         return Err(Error::Bounds);
     }
     let mut image = Image {
+        is_dll: flags & 0x2000 != 0,
+        module: None,
+        imports: vec![],
+        exports: vec![],
+        dir64: vec![],
         image_base: u64::from_le_bytes(bytes.read(optional + 24)?),
         image_size: size,
         entry_rva: bytes.dword(optional + 16)?,
         subsystem: bytes.word(optional + 68)?,
         sections: Vec::with_capacity(count),
     };
-    let mut entry_found = false;
+    if !image.image_base.is_multiple_of(65536)
+        || image.image_base.checked_add(u64::from(size)).is_none()
+    {
+        return Err(Error::Bounds);
+    }
+    let mut entry_found = image.is_dll && image.entry_rva == 0;
     let mut file_end = headers;
     let mut memory_end = headers;
     for i in 0..count {
@@ -164,5 +186,6 @@ pub fn inspect(data: &[u8]) -> Result<Image, Error> {
     if file_end as usize != data.len() || memory_end.checked_next_multiple_of(4096) != Some(size) {
         return Err(Error::Bounds);
     }
+    directories::inspect(&bytes, optional + 112, flags, &mut image)?;
     Ok(image)
 }

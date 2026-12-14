@@ -87,3 +87,103 @@ fn all_single_byte_header_mutations_are_bounded() {
         b[offset] = original;
     }
 }
+
+// Give the second section one block of file-backed fixture data (512 bytes).
+const META: usize = 1024;
+const RVA: u32 = 8192;
+
+fn directory(index: usize, length: u32) -> Vec<u8> {
+    let mut b = sample();
+    set(&mut b, TABLE + 40 + 8, 512);
+    set(&mut b, OPT + 112 + 8 * index, RVA);
+    set(&mut b, OPT + 116 + 8 * index, length);
+    b
+}
+
+#[test]
+fn import_tables_require_matching_iat_and_terminators() {
+    use iv_pe::Symbol;
+    let mut b = directory(1, 40);
+    set(&mut b, OPT + 112 + 12 * 8, RVA + 64);
+    set(&mut b, OPT + 116 + 12 * 8, 16);
+    set(&mut b, META, RVA + 48);
+    set(&mut b, META + 12, RVA + 88);
+    set(&mut b, META + 16, RVA + 64);
+    b[META + 88..META + 92].copy_from_slice(b"test");
+    for i in [48, 64] {
+        b[META + i..META + i + 8].copy_from_slice(&(1u64 << 63 | 7).to_le_bytes());
+    }
+    assert_eq!(inspect(&b).unwrap().imports[0].symbol, Symbol::Ordinal(7));
+    for (offset, n) in [
+        (0, RVA + 500),
+        (12, RVA + 512),
+        (16, RVA + 72),
+        (20, 1),
+        (48, 6),
+        (72, 9),
+    ] {
+        let mut bad = b.clone();
+        set(&mut bad, META + offset, n);
+        assert!(inspect(&bad).is_err(), "offset {offset}");
+    }
+    for i in [48, 64] {
+        b[META + i + 2] = 1;
+    }
+    assert_eq!(inspect(&b), Err(Error::Import));
+}
+
+#[test]
+fn forwarder_is_metadata_and_must_terminate_in_export_directory() {
+    use iv_pe::Target;
+    let mut b = directory(0, 96);
+    for (i, n) in [
+        (12, RVA + 60),
+        (16, 10),
+        (20, 1),
+        (24, 1),
+        (28, RVA + 40),
+        (32, RVA + 44),
+        (36, RVA + 48),
+        (40, RVA + 88),
+        (44, RVA + 72),
+    ] {
+        set(&mut b, META + i, n);
+    }
+    b[META + 60..META + 63].copy_from_slice(b"lab");
+    b[META + 72..META + 75].copy_from_slice(b"run");
+    b[META + 88..META + 95].copy_from_slice(b"lab.foo");
+    let image = inspect(&b).unwrap();
+    assert_eq!(image.exports[0].target, Target::Forwarder("lab.foo".into()));
+    assert_eq!(image.exports[0].ordinal, 10);
+    b[META + 95] = 1;
+    assert_eq!(inspect(&b), Err(Error::Name));
+    b[META + 95] = 0;
+    b[META + 48] = 1;
+    assert_eq!(inspect(&b), Err(Error::Export));
+    set(&mut b, META + 20, u32::MAX);
+    assert_eq!(inspect(&b), Err(Error::Export));
+}
+
+#[test]
+fn reject_invalid_relocation_types_ranges_and_overlapping_targets() {
+    let mut b = directory(5, 12);
+    set(&mut b, META, 4096);
+    set(&mut b, META + 4, 12);
+    set(&mut b, META + 8, 0xa000);
+    assert_eq!(inspect(&b).unwrap().dir64, [4096]);
+    for (offset, value) in [
+        (0, 4097),
+        (0, 0xfffff000),
+        (4, 0),
+        (4, 11),
+        (4, 16),
+        (8, 0x3000),
+        (8, 0xa001),
+        (8, 0xa000a000),
+        (8, 0xafff),
+    ] {
+        let mut bad = b.clone();
+        set(&mut bad, META + offset, value);
+        assert!(inspect(&bad).is_err(), "{value}");
+    }
+}
