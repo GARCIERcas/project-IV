@@ -5,7 +5,8 @@ export CARGO_NET_OFFLINE=true
 python3 -I -B tests/preflight.py -v
 cargo metadata --format-version 1 --frozen --no-deps >/dev/null
 cargo fmt --all -- --check
-rustfmt --edition 2021 --check experiments/format/*.rs
+rustfmt --edition 2021 --check experiments/format/*.rs experiments/abi/*.rs
+sh experiments/abi/check.sh
 cargo check --workspace --all-targets --frozen
 cargo clippy --workspace --all-targets --frozen -- -D warnings
 cargo test --workspace --all-targets --frozen
