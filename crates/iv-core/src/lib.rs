@@ -1,6 +1,7 @@
 //! S0 research dispositions. No value grants permission to run a workload.
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
+pub mod staging;
 
 /// A review finding scoped to a specific question and evidence set.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
