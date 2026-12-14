@@ -3,6 +3,9 @@
 
 pub mod broker;
 pub mod checkpoint;
+pub mod inventory;
 pub mod manifest;
 pub mod path;
 pub mod policy;
+#[cfg(windows)]
+pub mod windows;
