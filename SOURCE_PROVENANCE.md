@@ -1,0 +1,22 @@
+# Source provenance ledger
+
+P0 is the project owner's Phase 0 directive in this session, 2026-12-14 UTC. It supplies scope, names, targets, priorities, prohibitions, status words and required phases. It grants no title or SDK rights. External IDs resolve in TECHNICAL_REFERENCES.md. Observations are limited to the referenced documentation. Design choices, thresholds and experiments are original proposals unless explicitly attributed.
+
+Record | Inputs | Derived specification or artifact | Assurance
+---|---|---|---
+D0 / S0 | P0, R1, RESEARCH_LOG.md S0 | Cargo manifests, manual lock, ignore rules and original iv-core verdict type and distinctness test | authored here, compiler validation pending
+D1 | P0, initial repository inspection | CLEAN_ROOM_POLICY.md, CONTRIBUTING.md, AGENTS.md, research log and this ledger | process specified, role separation UNVERIFIED
+D2 | P0, M2, M3, M13–M15, M20 | ARCHITECTURE.md process and IPC contracts, SECURITY.md grants, T3–T6 | proposed, no OS evidence
+D3 | P0, M11, M12, M14 | manifest, identity and bootstrap requirements, T2 and T9 | proposed, trust root BLOCKED
+D4 | P0, M4, M5, M17, M25, N1, N2 | BLACKWELL_DESIGN.md, GPU contracts, T7 | capability experiments only, vendor integration UNVERIFIED
+D5 | P0, A1, M6, M7 | HARDWARE_TARGETS.md and X3D_DESIGN.md | device list from brief, scheduling hypotheses untested
+D6 | P0, N1, N2 | PERFORMANCE_PLAN.md formulas, trial thresholds and T11 | local methodological choices, no benchmark data
+D7 | P0, M5, M25 | allocation, synthetic tile and IO lifecycle, T8 | proposed, no proprietary formats
+D8 | P0, M18, M19 | media, focus and UI contracts | experiments only
+D9 / F1 | P0, M1, G1, G2, M4, M17 | FEASIBILITY.md, title hold and T10 | missing positive evidence, BLOCKED
+D10 | P0, R1 | BUILD.md, DEPENDENCY_POLICY.md and T1 | zero external graph entries, tools unqualified
+D11 | P0, D0–D10 | ROADMAP.md, TESTING.md, BLOCKERS.md, COMPATIBILITY.md, README.md, DECISIONS.md and phase report | original review criteria and summaries
+
+All Phase 0 files are new text in the initial Git history. Use the reviewed Git tree to identify revisions. No external code, assets or executable dependencies imported. No outside audit used as a specification. Local Git, shell, Python standard library and HTTPS reader served as inspection and authoring tools only. They are outside the shipped graph. This record is a self-report, not independent certification.
+
+For additions record a unique input ID, permitted source and section, retrieval date, immutable revision or digest where available, rights basis, author and exposure declaration, derived requirements, affected files, reviewer, approval date and test evidence. Record dependency-specific fields in DEPENDENCY_POLICY.md. Mark uncertain origins UNVERIFIED and block implementation until resolved.
