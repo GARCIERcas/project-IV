@@ -1,6 +1,6 @@
 # Blocker register
 
-Status at Phase 0 review. Owners are required roles, not assigned people. A closure requires an evidence ID and independent review.
+Status during Phase 1. Owners are required roles, not assigned people. A closure requires an evidence ID and independent review.
 
 ID | State and effect | Owner and closure evidence
 ---|---|---
@@ -12,6 +12,6 @@ B5 | UNVERIFIED · sandbox, broker, device compatibility | Windows lab, V2–V4 
 B6 | UNVERIFIED · Blackwell and X3D profiles | hardware lab, measured adapters, topology and repeatable V7–V9 traces
 B7 | BLOCKED · external SDK integrations | dependency reviewer, versioned official documentation, exact licenses, verified inputs and redistribution approval
 B8 | BLOCKED · distribution | release owner, project license decision, SBOM, signing custody, independent builds and Phase 13 assessment
-B9 | BLOCKED · Phase 1 start | project owner, explicit next-phase authorization with scope. Tool acquisition and live tests require separate applicable permission
+B9 | GO · Phase 1 local source work only | owner directive P1, 2026-12-14. No live Windows run, tool acquisition, remote publication or Phase 2
 
 B1 does not bar independent synthetic design. B4 and B5 are research questions for Phase 1 and bar reliance on a running boundary. No deadline or silent waiver converts them into approvals.

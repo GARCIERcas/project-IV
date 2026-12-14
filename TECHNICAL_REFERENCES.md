@@ -31,3 +31,9 @@ R1 | [workspaces.html](https://doc.rust-lang.org/cargo/reference/workspaces.html
 ## Open research queue
 
 UNVERIFIED pending versioned primary documentation and rights review. Obtain Windows SDK contracts for DirectStorage, DXR, enhanced barriers, XAudio2, XInput and GameInput, Microsoft DXC validation rules, NVIDIA per-feature integration guides and AMD generation-specific topology guidance. Record exact sections and testable requirements separately before handoff. No current title-specific specification was supplied.
+
+## Phase 1 excerpts · Microsoft Learn · 2026-12-14 UTC
+
+- W1 [Creation attributes](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute) and [security capabilities](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-security_capabilities) describe child policy, AppContainer identity and job assignment.
+- W2 [Basic job limits](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information) describes last-handle termination. [Token information](https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation) describes class-based inspection.
+- W3 [Handle information](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex) lists FileIdInfo, FileStandardInfo and FileAttributeTagInfo. [LoadLibraryExW](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexw) describes restricted search flags. See also M11–M12. No evidence of immutable mapping from these features alone.

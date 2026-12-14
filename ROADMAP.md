@@ -1,6 +1,6 @@
 # Development gates
 
-Each row requires a separate explicit authorization to start. Dependencies must have accepted evidence for the relevant scope. GO requires every listed exit check, provenance review and explicit human sign-off. Otherwise NO-GO for failed criteria, BLOCKED for missing prerequisites or UNVERIFIED for missing measurements. Completion never starts the next phase. Only Phase 0 work is authorized. Thresholds below are proposed minimum gates, not results. Freeze workload-specific tolerances before testing.
+Each row requires a separate explicit authorization to start. Dependencies must have accepted evidence for the relevant scope. GO requires every listed exit check, provenance review and explicit human sign-off. Otherwise NO-GO for failed criteria, BLOCKED for missing prerequisites or UNVERIFIED for missing measurements. Completion never starts the next phase. Phase 1 local implementation is authorized. Its exit gate remains closed. Thresholds below are proposed minimum gates, not results. Freeze workload-specific tolerances before testing.
 
 Phase and objective | Components and prerequisites | Approach and deliverable | Security risk and blocker | Exit evidence required for GO
 ---|---|---|---|---

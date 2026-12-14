@@ -11,3 +11,15 @@
 ## S0 · minimal handoff
 
 Represent five distinct research verdicts as a closed, comparable Rust value type. No default, conversion to permission, I/O, automatic promotion or execution entry point. Test pairwise distinction. Only the project brief defines these semantics. Approval to perform work is a separate human decision.
+
+## S1 · 2026-12-14 UTC
+
+The owner authorized Phase 1 local security engineering on phase-1-security-core from d08773945dd7ca8043d2f20b7def96dffde1e874. No install or download of tools, live Windows tests, trusted loading, title execution, merge, publication or Phase 2. Reviewed all 13 requested baseline documents. Clean baseline, Git integrity and V0 structural checks succeeded. Linux x86_64 has no usable Rust or Windows tools. No independent reviewer. S1 is an original provisional handoff for review, no formal separation claim.
+
+Read Microsoft Learn public HTML as text. UpdateProcThreadAttribute documents creation-time security capabilities, job list and child policy. Kill-on-close requires the last job handle to close. Handle metadata can support identity checks. DLL search flags constrain lookup only. One CreateProcessAsUserW URL returned 404 and supplies no evidence. No external implementation imported.
+
+S1 requirements before implementation
+
+1. Bound canonical text to 65536 bytes and 64 components. Validate time, identity, dependency closure and explicit local relationships. Output only an untrusted review object. Reject ambiguous paths before object lookup. Never create an execution token.
+2. Use explicit closed capabilities scoped to individual nonzero objects. No write, process, network or loading authority. Cap sessions at 32 outstanding synthetic tickets, enforce sequence, generation and cancellation with no transport.
+3. Isolate Windows SDK source from Cargo. Prepare a job and creation attributes plus a benign token probe. Prevent live activation at the unresolved bootstrap boundary. V2–V4 must include negative and positive controls.
