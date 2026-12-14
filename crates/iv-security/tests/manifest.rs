@@ -1,0 +1,92 @@
+use iv_security::manifest::{parse, validate, Error, Reviewed, MAX_BYTES};
+
+const GOOD: &str = include_str!("fixtures/review.ivm");
+const EDGES: &[(&str, &str)] = &[("probe", "helper")];
+
+fn review(text: &str) -> Result<Reviewed<'_>, Error> {
+    validate(parse(text.as_bytes())?, 100, 7, EDGES)
+}
+
+#[test]
+fn positive_control_preserves_exact_bytes() {
+    let result = review(GOOD).unwrap();
+    assert_eq!(result.identity(), ("lab-one", 7, "offline-one"));
+    assert_eq!(result.payload(), GOOD.as_bytes());
+    assert_eq!(result.components().len(), 2);
+    assert_eq!(result.components()[1].capabilities.len(), 2);
+}
+
+#[test]
+fn reject_each_missing_or_repeated_field() {
+    for line in GOOD.split_inclusive('\n') {
+        for replacement in [String::new(), line.repeat(2), "unknown=x\n".to_owned()] {
+            assert!(review(&GOOD.replacen(line, &replacement, 1)).is_err(), "{line}");
+        }
+    }
+    assert!(review(&format!("{GOOD}extra=1\n")).is_err());
+    let helper = GOOD.split_once("id=helper").unwrap().1.split_once("id=probe").unwrap().0;
+    let duplicate = GOOD.replace("id=probe", &format!("id=helper{helper}id=probe"));
+    assert_eq!(review(&duplicate).unwrap_err(), Error::Duplicate);
+}
+
+#[test]
+fn reject_encoding_and_size_violations() {
+    assert_eq!(parse(&vec![b'a'; MAX_BYTES + 1]).unwrap_err(), Error::Size);
+    for bytes in [&b"\xff\n"[..], b"\0\n", b"\r\n", GOOD.trim_end().as_bytes()] {
+        assert_eq!(parse(bytes).unwrap_err(), Error::Encoding);
+    }
+    for end in 0..GOOD.len() {
+        assert!(parse(&GOOD.as_bytes()[..end])
+            .and_then(|p| validate(p, 100, 7, EDGES))
+            .is_err());
+    }
+}
+
+#[test]
+fn reject_bad_values() {
+    for (old, bad) in [
+        ("schema=1", "schema=2"),
+        ("version=1.0.0", "version=1.0.*"),
+        ("version=1.0.0", "version=1.00.0"),
+        ("x86_64", "arm64"),
+        ("bin/helper", "../helper"),
+        ("bin/helper.dll", "bin/probe.exe"),
+        ("read-content", "network"),
+        ("ipc,read-content", "ipc,ipc"),
+        ("ipc,read-content", "read-content,ipc"),
+        ("requires=helper", "requires=helper,helper"),
+        ("publisher=lab", "publisher="),
+        ("key=offline-one", "key=../../other"),
+        ("generation=7", "generation=07"),
+        ("from=100", "from=18446744073709551616"),
+    ] {
+        assert!(review(&GOOD.replacen(old, bad, 1)).is_err(), "{bad}");
+    }
+    for bad in ["0".repeat(63), "b".repeat(65), "A".repeat(64), "z".repeat(64)] {
+        assert_eq!(review(&GOOD.replace(&"a".repeat(64), &bad)).unwrap_err(), Error::Digest);
+    }
+}
+
+#[test]
+fn reject_outside_window_and_rollback() {
+    for time in [99, 200, 201] {
+        assert_eq!(validate(parse(GOOD.as_bytes()).unwrap(), time, 7, EDGES).unwrap_err(), Error::Time);
+    }
+    for floor in [0, 8] {
+        assert_eq!(validate(parse(GOOD.as_bytes()).unwrap(), 150, floor, EDGES).unwrap_err(), Error::Rollback);
+    }
+}
+
+#[test]
+fn dependency_closure_requires_external_edges_and_single_root() {
+    let changed = GOOD.replace("requires=helper", "requires=other");
+    assert_eq!(review(&changed).unwrap_err(), Error::MissingDependency);
+    let disconnected = GOOD.replace("requires=helper", "requires=-");
+    assert_eq!(review(&disconnected).unwrap_err(), Error::Relationship);
+    let parsed = parse(GOOD.as_bytes()).unwrap();
+    assert_eq!(validate(parsed, 150, 7, &[]).unwrap_err(), Error::Relationship);
+    let cyclic = GOOD.replace("requires=-", "requires=probe");
+    let both = &[("probe", "helper"), ("helper", "probe")];
+    let parsed = parse(cyclic.as_bytes()).unwrap();
+    assert_eq!(validate(parsed, 150, 7, both).unwrap_err(), Error::Cycle);
+}
