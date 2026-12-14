@@ -4,7 +4,7 @@ Independent compatibility research for Windows 11 x64, NVIDIA Blackwell and AMD 
 
 **GTA VI execution is BLOCKED.** [The evidence gate](FEASIBILITY.md) has no verified title-specific authorization or execution contract. No game, launcher, emulator, graphics backend or sandbox is delivered. ProjectIV.exe is the future launcher name. The scope excludes general-purpose Xbox emulation.
 
-Phase 0 contains a single unpublished Rust library with research verdicts and a design dossier. Formal clean-room separation is unverified. Phase 1 requires explicit authorization.
+Phase 1 local branch adds uncompiled Rust security logic and separate Windows experiment sources. No signing, loading, process creation or live isolation is authorized. Formal clean-room separation is UNVERIFIED. See [Phase 1 report](PHASE_1_REPORT.md), [security design](SECURITY_CORE_DESIGN.md), [manifest format](TRUST_MANIFEST_SPEC.md), [broker](BROKER_PROTOCOL.md) and [lab matrix](ISOLATION_TEST_MATRIX.md).
 
 ## Review path
 
