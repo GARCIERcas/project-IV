@@ -36,3 +36,23 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod sharing {
+    use std::fs::OpenOptions;
+    use std::os::windows::fs::OpenOptionsExt;
+
+    #[test]
+    fn exclusive_fixture_handle_denies_second_reader_until_drop() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/reserve.hex");
+        let exclusive = OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(path)
+            .unwrap();
+        let second = std::fs::File::open(path);
+        drop(exclusive);
+        assert_eq!(second.unwrap_err().raw_os_error(), Some(32)); // ERROR_SHARING_VIOLATION
+        std::fs::File::open(path).unwrap();
+    }
+}
