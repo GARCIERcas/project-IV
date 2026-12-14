@@ -90,3 +90,37 @@ fn dependency_closure_requires_external_edges_and_single_root() {
     let parsed = parse(cyclic.as_bytes()).unwrap();
     assert_eq!(validate(parsed, 150, 7, both).unwrap_err(), Error::Cycle);
 }
+
+#[test]
+fn offline_snapshot_rejects_replacement_rotation_and_staleness() {
+    use iv_security::checkpoint::{compare, Mismatch, Snapshot};
+
+    let result = review(GOOD).unwrap();
+    let mut snapshot = Snapshot {
+        from: 101,
+        until: 250,
+        active_key: "offline-one",
+        revoked_keys: &[],
+        release: "lab-one",
+        generation: 7,
+        payload: GOOD.as_bytes(),
+    };
+    assert_eq!(compare(&result, None, 150), Err(Mismatch::Missing));
+    assert_eq!(compare(&result, Some(&snapshot), 150), Ok(()));
+    for now in [100, 200, 250] {
+        assert_eq!(compare(&result, Some(&snapshot), now), Err(Mismatch::Stale));
+    }
+    let altered = GOOD.replace("source=attestation-b", "source=attestation-c");
+    let other = review(&altered).unwrap();
+    assert_eq!(compare(&other, Some(&snapshot), 150), Err(Mismatch::Payload));
+    snapshot.generation = 8;
+    assert_eq!(compare(&result, Some(&snapshot), 150), Err(Mismatch::Generation));
+    snapshot.generation = 7;
+    snapshot.release = "other";
+    assert_eq!(compare(&result, Some(&snapshot), 150), Err(Mismatch::Release));
+    snapshot.release = "lab-one";
+    snapshot.active_key = "rotated";
+    assert_eq!(compare(&result, Some(&snapshot), 150), Err(Mismatch::Key));
+    snapshot.revoked_keys = &["offline-one"];
+    assert_eq!(compare(&result, Some(&snapshot), 150), Err(Mismatch::Revoked));
+}

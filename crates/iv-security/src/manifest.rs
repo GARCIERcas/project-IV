@@ -57,6 +57,10 @@ pub struct Parsed<'a> {
 pub struct Reviewed<'a>(Parsed<'a>);
 
 impl<'a> Reviewed<'a> {
+    pub(crate) fn current_at(&self, time: u64) -> bool {
+        self.0.start <= time && time < self.0.end
+    }
+
     pub fn payload(&self) -> &'a [u8] {
         self.0.bytes
     }

@@ -5,3 +5,4 @@ pub mod path;
 pub mod policy;
 pub mod manifest;
 pub mod broker;
+pub mod checkpoint;
