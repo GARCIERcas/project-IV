@@ -1,6 +1,6 @@
 # Security contract · enforcement remains unverified
 
-Phase 1 adds [pure checks](SECURITY_CORE_DESIGN.md), [inventory review](TRUST_MANIFEST_SPEC.md) and [in-memory IPC](BROKER_PROTOCOL.md). These are uncompiled. The full contract below remains a target. See [Windows experiment limits](ISOLATION_TEST_MATRIX.md).
+[Pure checks](SECURITY_CORE_DESIGN.md), [inventory review](TRUST_MANIFEST_SPEC.md) and [in-memory IPC](BROKER_PROTOCOL.md) run on Linux. No Windows enforcement is proven. See [Windows experiment limits](ISOLATION_TEST_MATRIX.md).
 
 Treat every missing, malformed, expired or untested grant as denied. Standard-user, offline, visible sessions only. No launcher elevation. A process split limits shared state, but effective isolation requires measured OS enforcement. See [threat scenarios](THREAT_MODEL.md).
 

@@ -1,9 +1,9 @@
-# Instructions for this repository
+# Project IV development
 
-The owner authorized Phase 1 security foundation work locally on phase-1-security-core on 2026-12-14 UTC. No merge, push, installation, tool downloads, live Windows experiments or Phase 2 without separate approval. See RESEARCH_LOG.md S1.
+The owner authorized ordinary development, verified official tools, testing and synthetic format and systems research in the cloud. Work on phase-1-security-core. Source publication to that branch is approved. No merge to main before review.
 
-- Read CLEAN_ROOM_POLICY.md, SOURCE_PROVENANCE.md and FEASIBILITY.md before research. Never inspect excluded projects, even for comparison. No game data, protected material or external compatibility implementations.
-- Keep work in this repository. No dependency installation, downloaded scripts, unverified binaries, OS changes, privileged execution or automatic network behavior. Limit research to allowed public sources. Never publish private evidence.
-- Keep production code library-only. Isolated synthetic Windows probe source is permitted. No production launcher, runtime, fake success, implicit grants or unsupported compatibility flags. Keep safe Rust and explicit errors. Future unsafe work needs a separate reviewed boundary with documented preconditions, lifetimes, aliasing, thread rules and failure tests.
-- Trace each change to a spec and decision. Update blockers and tests together. Keep changes reversible. Check V0 and git diff --check. Run target commands only when the approved toolchain and execution authorization exist.
-- Report actual checks and skipped cases separately. Stop at the phase gate. No automatic progression.
+- Use independent implementations, public specs and owned fixtures. Follow CLEAN_ROOM_POLICY.md. No LARP or VODKA material, protected data, bypasses, fabricated checks or compatibility claims.
+- Verify tool origins, keep dependencies minimal, use frozen builds. Never publish binaries or private evidence. Keep distribution review separate from independent experiments.
+- Run sh tools/check-cloud.sh on Linux with the verified Rust toolchain on PATH. Keep tests requiring Windows or specific hardware in the corresponding queues. Record failures separately from skips.
+- Prefer safe Rust, explicit errors and bounded inputs. Preserve OS protections. Do not enable loading or execution based on structural validation.
+- Keep changes small, test them, commit them and report evidence concisely.

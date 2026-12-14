@@ -24,6 +24,6 @@ For isolation use independent OS-level file, process, module and network observa
 
 ## S1 coverage and limits
 
-V0 now expects iv-core and iv-security only. Run python3 -I -B tests/preflight.py -v for four independent source checks covering manifest and lock inventory, document links, canonical example bytes and the 44-byte little-endian fixture. These checks do not compile Rust.
+V0 expects three local packages. Run sh tools/check-cloud.sh for inventory checks, Linux tests, Windows cross-checks and PE inspection. The Windows-only tests are pending.
 
 V1 requires both clean revisions and frozen commands in BUILD.md. V2 Rust cases in crates/iv-security/tests/manifest.rs cover ordering, omissions, encoding, truncation, graph edges, digest shape, time, rollback floor and snapshot mismatch. Invalid signatures, trusted clocks and mapped file substitution require B4. V3 requires the separately authorized [isolation matrix](ISOLATION_TEST_MATRIX.md). V4 Rust cases in policy.rs and broker.rs cover lexical aliases, disabled rights, malformed frames, scope, cancellation and quotas. Actual reparse resolution, atomic writes and IPC transport remain untested. Fixture digests are recorded in RESEARCH_LOG.md.

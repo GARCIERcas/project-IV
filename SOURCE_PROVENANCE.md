@@ -34,3 +34,7 @@ D15 | P1, S1, M2, M3, M13–M14, W1–W3 | Windows SDK experiment source and tes
 D10–D11 follow-up | local Git, PATH and inventory observations | tests/preflight.py, candidate toolchain plan, status updates and Phase 1 report
 
 The Rust and MSVC pins are proposals from the author, not verified distributions. Fixture digests identify the generated inputs only. No signing or trust-root evidence is claimed.
+
+## Cloud work from ad088c2 · 2026-12-14
+
+Owner approved ordinary development, official toolchains, synthetic experiments and publication to the development branch only. [Tool evidence](BUILD.md) and the hashed archives list identify the external build inputs. Security hardening derives from S1 and new negative tests. The PE inspector and link-only fixture derive from M1 (AMD64 0x8664, PE32+ header layout, 96-section limit) and direct measurements of our own rust-lld output. Directory, alignment and ordering restrictions are deliberate fixture limits. The system probe tests Rust channel, memory visibility and clock semantics. G1 describes Xbox-specific extensions but gives no title ABI. No game data or external implementations used.

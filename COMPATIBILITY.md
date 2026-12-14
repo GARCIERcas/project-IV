@@ -3,7 +3,7 @@
 Scope | Verdict | Basis
 ---|---|---
 Independent design | GO | D0–D11 and S0 define a reviewable architecture
-Security Core research | CONDITIONAL GO | D2–D3 define experiments, B9 permits local source work only, B3–B5 constrain execution
+Security Core research | CONDITIONAL GO | Linux checks pass, B3–B5 constrain runtime qualification
 Blackwell research | CONDITIONAL GO | M4, M5 and M25 support a test plan, B5–B7 remain
 X3D research | CONDITIONAL GO | M6, M7 and A1 support topology experiments, B6 remains
 GTA VI execution | BLOCKED | F1 lacks positive authority and technical contracts

@@ -32,3 +32,7 @@ The canonical payload and reserve frame were authored here. The frame uses Pytho
 - reserve.hex 1a5c2106b81ce66285e457026bf2191339926e395f136d9433a387e9589e788c
 
 Manual review tightened mutation coverage for identical lines in different component blocks, made graph root uniqueness explicit and pinned LF checkout for canonical examples. Python preflight checks inventory and sample encodings independently. No compiler, signature provider, Windows test or implementation-level pass is inferred.
+
+## Linux cloud · 2026-12-14
+
+Baseline ad088c2 passed 17 Rust tests with the original v3 lock. Reproduced acceptance of malformed revocation entries and invalid edge policy before fixing both. Regenerated v4 lock offline for iv-pe. The Windows x64 std probe failed to link without SDK libraries including kernel32.lib. A separate import-free fixture linked twice with identical SHA-256 aefc2b459d0f6401bf70b2f21c783d83bf133a0491b575f4c61a3dde03a31ebb. Its 1,024 strict prefixes were rejected. No Windows execution. Linux synthetic handoffs and timing are OS baseline data only.

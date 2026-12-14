@@ -2,7 +2,7 @@
 
 ## Current authority
 
-The single iv-security library keeps five pure modules together. Manifest, checkpoint, path and policy consume borrowed data. Broker owns at most 32 synthetic reservations. The workspace exposes no launcher or loader. No Rust FFI or unsafe code. Windows SDK experiments are separate source, outside Cargo. No iv-sandbox, iv-broker or iv-test-runtime package until an actual transport, process owner or toolchain boundary needs it.
+iv-security groups path, policy, manifest, checkpoint, inventory and broker modules. inventory::reconcile checks a one-to-one set of externally supplied digests, paths and publisher IDs after snapshot comparison. No digest origin or signature is authenticated. The broker owns up to eight sessions with 32 markers each. The Windows-only module checks metadata on an open handle. No Rust FFI or image loading.
 
 The controller may configure up to 64 distinct (capability, nonzero object ID) pairs. Duplicate or zero entries reject the entire configuration. Default policy is empty. Only an explicitly matched Ipc pair permits marker reservation or cancellation. Every other operation is disabled, including reads, writes, devices, executable loading, unrelated processes, elevation and network. No paths to personal documents, wallets, profiles or secrets exist in the protocol. Manifest claims never populate the ceiling. Successful checks convey no Windows authority.
 

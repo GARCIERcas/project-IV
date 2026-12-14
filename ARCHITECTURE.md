@@ -1,6 +1,6 @@
 # Project IV system boundaries
 
-Windows 11 x64 target. S0 and the uncompiled S1 library exist. See SECURITY_CORE_DESIGN.md for the implemented subset. The following contracts are design proposals, with no executable path or supported device yet. Names identify responsibilities, not packages. Split a crate when isolation, independent validation or build ownership requires it. Keep unsafe platform bindings out of pure data logic. No C++ layer until a documented SDK ABI requires a small separately reviewed adapter with explicit ownership, fixed layouts and contained exceptions.
+Windows 11 x64 target. The workspace contains iv-core, iv-security and iv-pe. The process and device contracts below remain design targets. No executable loader exists.
 
 ## Proposed data flow
 

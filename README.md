@@ -4,7 +4,7 @@ Independent compatibility research for Windows 11 x64, NVIDIA Blackwell and AMD 
 
 **GTA VI execution is BLOCKED.** [The evidence gate](FEASIBILITY.md) has no verified title-specific authorization or execution contract. No game, launcher, emulator, graphics backend or sandbox is delivered. ProjectIV.exe is the future launcher name. The scope excludes general-purpose Xbox emulation.
 
-Phase 1 local branch adds uncompiled Rust security logic and separate Windows experiment sources. No signing, loading, process creation or live isolation is authorized. Formal clean-room separation is UNVERIFIED. See [Phase 1 report](PHASE_1_REPORT.md), [security design](SECURITY_CORE_DESIGN.md), [manifest format](TRUST_MANIFEST_SPEC.md), [broker](BROKER_PROTOCOL.md) and [lab matrix](ISOLATION_TEST_MATRIX.md).
+Cloud development includes a Rust security library, an in-memory broker, a bounded PE32+ inspector and synthetic systems probes. [Run offline checks](BUILD.md). Native Windows and device work remains in the [Windows queue](WINDOWS_TEST_QUEUE.md) and [hardware queue](HARDWARE_TEST_QUEUE.md). Formal clean-room separation is UNVERIFIED.
 
 ## Review path
 
@@ -14,4 +14,4 @@ Phase 1 local branch adds uncompiled Rust security logic and separate Windows ex
 4. Compare [hardware targets](HARDWARE_TARGETS.md), [Blackwell design](BLACKWELL_DESIGN.md), [X3D experiments](X3D_DESIGN.md) and [measurement plan](PERFORMANCE_PLAN.md).
 5. Check [dependency admission](DEPENDENCY_POLICY.md), [build constraints](BUILD.md), [validation register](TESTING.md), [contribution rules](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
 
-Priority order is security, correctness, authorized compatibility, stability, native rendering performance, frame-time consistency, input latency, GPU utilization, CPU utilization, memory efficiency, maintainability and user experience. A performance gain cannot override an earlier constraint.
+Prioritize working code, security and correctness. Validate compatibility with permitted specifications and independent experiments before hardware tuning. Keep distribution review for release preparation.
