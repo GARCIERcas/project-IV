@@ -15,7 +15,7 @@ def toml(path):
 
 class SourceInventory(unittest.TestCase):
     def test_exact_local_graph(self):
-        names = ["iv-core", "iv-security", "iv-pe"]
+        names = ["iv-core", "iv-security", "iv-pe", "iv-graphics"]
         members = [f"crates/{name}" for name in names]
         self.assertEqual(toml(ROOT / "Cargo.toml"),
                          {"workspace": {"members": members, "resolver": "2"}})

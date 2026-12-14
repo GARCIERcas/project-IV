@@ -7,6 +7,10 @@ name = "iv-core"
 version = "0.0.0"
 
 [[package]]
+name = "iv-graphics"
+version = "0.0.0"
+
+[[package]]
 name = "iv-pe"
 version = "0.0.0"
 

@@ -18,5 +18,6 @@ cargo check --workspace --all-targets --target "$target" --frozen
 cargo clippy --workspace --all-targets --target "$target" --frozen -- -D warnings
 cargo build --workspace --lib --release --target "$target" --frozen
 sh experiments/format/build.sh
+sh tools/check-shaders.sh
 cargo run --frozen --example inspect_probe
 git diff --check
