@@ -1,6 +1,6 @@
 # Synthetic broker protocol v1
 
-Only broker::Session in iv-security consumes these frames. No pipe, listener, kernel handle, shared memory, filesystem or subprocess is exposed. One trusted controller owns one mutable session, an immutable policy and a fresh nonzero session/generation pair. Allocate distinct pairs for every incarnation. The implementation cannot enforce global uniqueness across separate controllers.
+broker::Broker in iv-security owns up to eight internal sessions. Route by the controller endpoint ID, never by the message. An invalid frame closes only that endpoint. IDs advance monotonically within this broker, including after close. No pipe, listener, kernel handle, shared memory, filesystem or subprocess is exposed. One trusted controller owns one mutable session, an immutable policy and a fresh nonzero session/generation pair. Provide a fresh generation for each controller incarnation. The implementation cannot enforce global uniqueness across separate controllers.
 
 Offset | Size in bytes | Field
 ---|---|---
