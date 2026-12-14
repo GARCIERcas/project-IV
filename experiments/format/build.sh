@@ -17,3 +17,7 @@ done
     /dll /noentry /export:iv_double "/out:$out/ivmath.dll" "/implib:$out/ivmath.lib" "$out/math.obj"
 "$lld" -flavor link /machine:x64 /nodefaultlib /subsystem:console /timestamp:0 \
     /entry:iv_consumer /export:IV_REFERENCE,DATA "/out:$out/consumer.exe" "$out/consumer.obj" "$out/ivmath.lib"
+rustc --edition 2021 --target x86_64-pc-windows-msvc --crate-type lib --emit=obj \
+    -C panic=abort -C force-unwind-tables=yes -C opt-level=2 experiments/format/stack.rs -o "$out/stack.obj"
+"$lld" -flavor link /machine:x64 /nodefaultlib /subsystem:console /timestamp:0 \
+    /entry:iv_stack_probe "/out:$out/stack.exe" "$out/stack.obj"

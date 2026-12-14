@@ -4,7 +4,7 @@
 pub mod coff;
 pub mod compat;
 mod directories;
-pub use directories::{Export, Import, Symbol, Target};
+pub use directories::{Export, Import, StackFrame, Symbol, Target};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {
@@ -21,6 +21,7 @@ pub enum Error {
     Import,
     Export,
     Relocation,
+    Unwind,
     Name,
     Limit,
 }
@@ -32,6 +33,7 @@ pub struct Image {
     pub imports: Vec<Import>,
     pub exports: Vec<Export>,
     pub dir64: Vec<u32>,
+    pub frames: Vec<StackFrame>,
     pub image_base: u64,
     pub image_size: u32,
     pub entry_rva: u32,
@@ -125,6 +127,7 @@ pub fn inspect(data: &[u8]) -> Result<Image, Error> {
         imports: vec![],
         exports: vec![],
         dir64: vec![],
+        frames: vec![],
         image_base: u64::from_le_bytes(bytes.read(optional + 24)?),
         image_size: size,
         entry_rva: bytes.dword(optional + 16)?,

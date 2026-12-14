@@ -241,3 +241,35 @@ fn inventory_compares_names_and_ordinals_without_binding() {
         Err(InventoryError::NotLibrary)
     );
 }
+
+#[test]
+fn unwind_profile_rejects_bad_code_ranges_handlers_and_slot_counts() {
+    let mut b = directory(3, 12);
+    set(&mut b, META, 4096);
+    set(&mut b, META + 4, 4104);
+    set(&mut b, META + 8, RVA + 16);
+    b[META + 16..META + 24].copy_from_slice(&[1, 4, 1, 0, 4, 0x92, 0, 0]);
+    assert_eq!(inspect(&b).unwrap().frames[0].allocation, 80);
+    for (offset, byte) in [
+        (0, 8),
+        (4, 9),
+        (8, 17),
+        (16, 9),
+        (17, 9),
+        (18, 2),
+        (19, 5),
+        (20, 5),
+    ] {
+        let mut bad = b.clone();
+        bad[META + offset] = byte;
+        assert!(inspect(&bad).is_err(), "field {offset}");
+    }
+    b[META + 18] = 2;
+    b[META + 21] = 1;
+    b[META + 22] = 32;
+    assert_eq!(inspect(&b).unwrap().frames[0].allocation, 256);
+    b[META + 18] = 3;
+    b[META + 21] = 0x11;
+    set(&mut b, META + 22, 0x80000);
+    assert_eq!(inspect(&b).unwrap().frames[0].allocation, 0x80000);
+}

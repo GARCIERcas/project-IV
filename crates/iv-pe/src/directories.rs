@@ -86,7 +86,7 @@ pub(super) fn inspect(
         if start == 0 && len == 0 {
             continue;
         }
-        if !matches!(i, 0 | 1 | 5 | 12) || start == 0 || len == 0 {
+        if !matches!(i, 0 | 1 | 3 | 5 | 12) || start == 0 || len == 0 {
             return Err(Error::Unsupported);
         }
         let end = start.checked_add(len).ok_or(Error::Bounds)?;
@@ -106,6 +106,9 @@ pub(super) fn inspect(
     }
     if dirs[1].start != 0 {
         image.imports = imports(&view, dirs[1], dirs[12])?;
+    }
+    if dirs[3].start != 0 {
+        image.frames = frames(&view, dirs[3])?;
     }
     if dirs[5].start != 0 {
         if flags & 1 != 0 {
@@ -293,4 +296,65 @@ fn relocations(view: &View<'_>, dir: Directory) -> Result<Vec<u32>, Error> {
         remaining = &remaining[size..];
     }
     Ok(targets.into_iter().collect())
+}
+
+/// Only version 1 records with a single fixed allocation and no handlers.
+/// Never walk a live stack or execute a handler.
+#[derive(Debug, PartialEq, Eq)]
+pub struct StackFrame {
+    pub begin: u32,
+    pub end: u32,
+    pub prologue: u8,
+    pub allocation: u32,
+}
+
+fn frames(view: &View<'_>, dir: Directory) -> Result<Vec<StackFrame>, Error> {
+    if !dir.start.is_multiple_of(4) || !dir.size().is_multiple_of(12) || dir.size() / 12 > LIMIT {
+        return Err(Error::Unwind);
+    }
+    let table = view.block(dir.start, dir.size())?;
+    let mut previous_end = 0;
+    let mut result = Vec::new();
+    for at in (0..dir.size()).step_by(12) {
+        let begin = table.dword(at)?;
+        let end = table.dword(at + 4)?;
+        let unwind = table.dword(at + 8)?;
+        if begin < previous_end || begin >= end || !unwind.is_multiple_of(4) {
+            return Err(Error::Unwind);
+        }
+        view.block(begin, (end - begin) as usize)?;
+        if !view.sections.iter().any(|s| {
+            s.flags & 0x20000000 != 0
+                && begin
+                    .checked_sub(s.rva)
+                    .is_some_and(|off| off < s.virtual_size)
+        }) {
+            return Err(Error::Unwind);
+        }
+        let info = view.block(unwind, 8)?;
+        let [version_flags, prologue, slots, frame_reg, offset, op] = info.read(0)?;
+        if version_flags != 1 || frame_reg != 0 {
+            return Err(Error::Unsupported);
+        }
+        if offset == 0 || offset > prologue || u32::from(prologue) > end - begin {
+            return Err(Error::Unwind);
+        }
+        let allocation = match (slots, op & 15, op >> 4) {
+            (1, 2, n) => u32::from(n) * 8 + 8,
+            (2, 1, 0) => u32::from(info.word(6)?) * 8,
+            (3, 1, 1) => view.block(unwind, 12)?.dword(6)?,
+            _ => return Err(Error::Unsupported),
+        };
+        if allocation == 0 || !allocation.is_multiple_of(8) {
+            return Err(Error::Unwind);
+        }
+        result.push(StackFrame {
+            begin,
+            end,
+            prologue,
+            allocation,
+        });
+        previous_end = end;
+    }
+    Ok(result)
 }

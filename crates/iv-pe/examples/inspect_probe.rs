@@ -30,6 +30,11 @@ fn image(name: &str) -> std::io::Result<iv_pe::Image> {
 
 fn main() -> std::io::Result<()> {
     inspect_object()?;
+    let stack = image("stack.exe")?;
+    assert_eq!(stack.frames.len(), 1);
+    assert_eq!(stack.frames[0].begin, stack.entry_rva);
+    assert_eq!(stack.frames[0].allocation, 80);
+    println!("stack.exe: {:?}", stack.frames);
     let probe = image("probe.exe")?;
     assert_eq!(probe.entry_rva, 4096);
     assert_eq!(probe.sections.len(), 1);
