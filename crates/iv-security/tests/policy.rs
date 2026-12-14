@@ -5,10 +5,36 @@ use std::num::NonZeroU64;
 #[test]
 fn rejects_windows_aliases_and_ambiguous_names() {
     for bad in [
-        "", "/", "/bin", "a/", "a//b", "..", "a/../b", "a/./b", "x:y", "c:/a",
-        r"\\server\share", r"\\?\c:\a", r"\\.\nul", r"a\b/c", "aux.dat", "con",
-        "com1.tar.gz", "lpt9", "nul", "PRN", "foo.", "foo ", "x\0y", "ﬁle", "com¹",
-        "short~1", "x/.. /a", "a/b:stream", "e\u{301}", "a%2fb",
+        "",
+        "/",
+        "/bin",
+        "a/",
+        "a//b",
+        "..",
+        "a/../b",
+        "a/./b",
+        "x:y",
+        "c:/a",
+        r"\\server\share",
+        r"\\?\c:\a",
+        r"\\.\nul",
+        r"a\b/c",
+        "aux.dat",
+        "con",
+        "com1.tar.gz",
+        "lpt9",
+        "nul",
+        "PRN",
+        "foo.",
+        "foo ",
+        "x\0y",
+        "ﬁle",
+        "com¹",
+        "short~1",
+        "x/.. /a",
+        "a/b:stream",
+        "e\u{301}",
+        "a%2fb",
     ] {
         assert!(relative(bad).is_err(), "{bad:?}");
     }
@@ -39,7 +65,15 @@ fn default_deny_and_exact_scope() {
 
 #[test]
 fn scoped_privileges_stay_off_even_if_listed() {
-    for cap in [ReadContent, ReadRuntime, WriteConfig, WriteSave, WriteCache, SessionTemp, Device] {
+    for cap in [
+        ReadContent,
+        ReadRuntime,
+        WriteConfig,
+        WriteSave,
+        WriteCache,
+        SessionTemp,
+        Device,
+    ] {
         let p = Policy::new(&[(cap, 1)]).unwrap();
         assert!(check(Some(&p), Scoped(cap, NonZeroU64::new(1).unwrap())).is_err());
     }

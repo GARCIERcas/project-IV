@@ -185,7 +185,10 @@ fn check_component(c: &Component<'_>) -> Result<(), Error> {
         return Err(Error::Path);
     }
     if c.digest.len() != 64
-        || !c.digest.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        || !c
+            .digest
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
     {
         return Err(Error::Digest);
     }

@@ -51,10 +51,11 @@ fn decode(frame: &[u8]) -> Result<Message, Error> {
         2 => Action::Cancel,
         _ => return Err(Error::Opcode),
     };
-    let mut fields = [0u64; 5];
-    for (field, bytes) in fields.iter_mut().zip(frame[4..].chunks_exact(8)) {
-        *field = u64::from_le_bytes(bytes.try_into().map_err(|_| Error::Length)?);
-    }
+    let (words, []) = frame[4..].as_chunks::<8>() else {
+        return Err(Error::Length);
+    };
+    let words: &[[u8; 8]; 5] = words.try_into().map_err(|_| Error::Length)?;
+    let fields = words.map(u64::from_le_bytes);
     if fields.contains(&0) {
         return Err(Error::Zero);
     }
@@ -116,8 +117,11 @@ impl Session {
             return Err(Error::Sequence);
         }
         let following = next.checked_add(1).ok_or(Error::Sequence)?;
-        check(Some(&self.policy), Request::Scoped(Capability::Ipc, msg.resource))
-            .map_err(|_| Error::Denied)?;
+        check(
+            Some(&self.policy),
+            Request::Scoped(Capability::Ipc, msg.resource),
+        )
+        .map_err(|_| Error::Denied)?;
         let event = match msg.action {
             Action::Reserve => {
                 if msg.ticket != next {

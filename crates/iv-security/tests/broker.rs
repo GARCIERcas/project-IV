@@ -63,7 +63,10 @@ fn cancel_is_bound_to_object_session_and_live_ticket() {
     }
     let mut s = session();
     s.receive(&frame(1, [1, 2, 1, 5, 1])).unwrap();
-    assert_eq!(s.receive(&frame(2, [1, 2, 2, 5, 1])), Ok(Event::Cancelled(1)));
+    assert_eq!(
+        s.receive(&frame(2, [1, 2, 2, 5, 1])),
+        Ok(Event::Cancelled(1))
+    );
     assert_eq!(s.pending(), 0);
     assert_eq!(s.receive(&frame(2, [1, 2, 3, 5, 1])), Err(Error::Stale));
 }
@@ -79,7 +82,10 @@ fn quota_is_per_session_and_close_is_terminal() {
     assert_eq!(s.pending(), 0);
     let mut fresh = session();
     fresh.close();
-    assert_eq!(fresh.receive(&frame(1, [1, 2, 1, 5, 1])), Err(Error::Closed));
+    assert_eq!(
+        fresh.receive(&frame(1, [1, 2, 1, 5, 1])),
+        Err(Error::Closed)
+    );
 }
 
 #[test]

@@ -27,7 +27,13 @@ fn reject_each_missing_or_repeated_field() {
         }
     }
     assert!(review(&format!("{GOOD}extra=1\n")).is_err());
-    let helper = GOOD.split_once("id=helper").unwrap().1.split_once("id=probe").unwrap().0;
+    let helper = GOOD
+        .split_once("id=helper")
+        .unwrap()
+        .1
+        .split_once("id=probe")
+        .unwrap()
+        .0;
     let duplicate = GOOD.replace("id=probe", &format!("id=helper{helper}id=probe"));
     assert_eq!(review(&duplicate).unwrap_err(), Error::Duplicate);
 }
@@ -65,8 +71,16 @@ fn reject_bad_values() {
     ] {
         assert!(review(&GOOD.replacen(old, bad, 1)).is_err(), "{bad}");
     }
-    for bad in ["0".repeat(63), "b".repeat(65), "A".repeat(64), "z".repeat(64)] {
-        assert_eq!(review(&GOOD.replace(&"a".repeat(64), &bad)).unwrap_err(), Error::Digest);
+    for bad in [
+        "0".repeat(63),
+        "b".repeat(65),
+        "A".repeat(64),
+        "z".repeat(64),
+    ] {
+        assert_eq!(
+            review(&GOOD.replace(&"a".repeat(64), &bad)).unwrap_err(),
+            Error::Digest
+        );
     }
 }
 
@@ -78,7 +92,10 @@ fn reject_outside_window_and_rollback() {
     }
     for floor in [0, 8] {
         let parsed = parse(GOOD.as_bytes()).unwrap();
-        assert_eq!(validate(parsed, 150, floor, EDGES).unwrap_err(), Error::Rollback);
+        assert_eq!(
+            validate(parsed, 150, floor, EDGES).unwrap_err(),
+            Error::Rollback
+        );
     }
 }
 
@@ -89,7 +106,10 @@ fn dependency_closure_requires_external_edges_and_single_root() {
     let disconnected = GOOD.replace("requires=helper", "requires=-");
     assert_eq!(review(&disconnected).unwrap_err(), Error::Relationship);
     let parsed = parse(GOOD.as_bytes()).unwrap();
-    assert_eq!(validate(parsed, 150, 7, &[]).unwrap_err(), Error::Relationship);
+    assert_eq!(
+        validate(parsed, 150, 7, &[]).unwrap_err(),
+        Error::Relationship
+    );
     let cyclic = GOOD.replace("requires=-", "requires=probe");
     let both = &[("probe", "helper"), ("helper", "probe")];
     let parsed = parse(cyclic.as_bytes()).unwrap();
@@ -117,15 +137,27 @@ fn offline_snapshot_rejects_replacement_rotation_and_staleness() {
     }
     let altered = GOOD.replace("source=attestation-b", "source=attestation-c");
     let other = review(&altered).unwrap();
-    assert_eq!(compare(&other, Some(&snapshot), 150), Err(Mismatch::Payload));
+    assert_eq!(
+        compare(&other, Some(&snapshot), 150),
+        Err(Mismatch::Payload)
+    );
     snapshot.generation = 8;
-    assert_eq!(compare(&result, Some(&snapshot), 150), Err(Mismatch::Generation));
+    assert_eq!(
+        compare(&result, Some(&snapshot), 150),
+        Err(Mismatch::Generation)
+    );
     snapshot.generation = 7;
     snapshot.release = "other";
-    assert_eq!(compare(&result, Some(&snapshot), 150), Err(Mismatch::Release));
+    assert_eq!(
+        compare(&result, Some(&snapshot), 150),
+        Err(Mismatch::Release)
+    );
     snapshot.release = "lab-one";
     snapshot.active_key = "rotated";
     assert_eq!(compare(&result, Some(&snapshot), 150), Err(Mismatch::Key));
     snapshot.revoked_keys = &["offline-one"];
-    assert_eq!(compare(&result, Some(&snapshot), 150), Err(Mismatch::Revoked));
+    assert_eq!(
+        compare(&result, Some(&snapshot), 150),
+        Err(Mismatch::Revoked)
+    );
 }

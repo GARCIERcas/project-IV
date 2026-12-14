@@ -59,7 +59,10 @@ impl Policy {
         }
         let mut policy = Self::default();
         for &(cap, id) in entries {
-            if !policy.0.insert((cap, NonZeroU64::new(id).ok_or(Denial::Invalid)?)) {
+            if !policy
+                .0
+                .insert((cap, NonZeroU64::new(id).ok_or(Denial::Invalid)?))
+            {
                 return Err(Denial::Invalid);
             }
         }

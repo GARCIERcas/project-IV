@@ -13,7 +13,9 @@ pub fn identifier(value: &str) -> Result<(), PathError> {
     }
     if !value.as_bytes()[0].is_ascii_lowercase()
         || value.ends_with('-')
-        || !value.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+        || !value
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
     {
         return Err(PathError::Character);
     }
@@ -39,7 +41,9 @@ pub fn relative(value: &str) -> Result<(), PathError> {
         if !(1..=64).contains(&part.len()) {
             return Err(PathError::Length);
         }
-        if part.starts_with('.') || part.ends_with('.') || part.contains("..")
+        if part.starts_with('.')
+            || part.ends_with('.')
+            || part.contains("..")
             || !part.bytes().all(|b| {
                 b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'-' | b'_' | b'.')
             })
