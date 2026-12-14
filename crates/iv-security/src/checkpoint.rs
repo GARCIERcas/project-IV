@@ -5,6 +5,7 @@ use crate::manifest::{Reviewed, MAX_BYTES};
 #[derive(Debug, PartialEq, Eq)]
 pub enum Mismatch {
     Missing,
+    InvalidRevocations,
     Stale,
     Key,
     Revoked,
@@ -36,7 +37,16 @@ pub fn compare(
         return Err(Mismatch::Stale);
     }
     let (release, generation, key) = review.identity();
-    if pin.revoked_keys.len() > 256 || pin.revoked_keys.contains(&key) {
+    if pin.revoked_keys.len() > 256 {
+        return Err(Mismatch::InvalidRevocations);
+    }
+    let mut revoked = std::collections::BTreeSet::new();
+    for &entry in pin.revoked_keys {
+        if crate::path::identifier(entry).is_err() || !revoked.insert(entry) {
+            return Err(Mismatch::InvalidRevocations);
+        }
+    }
+    if revoked.contains(key) {
         return Err(Mismatch::Revoked);
     }
     if pin.active_key != key {

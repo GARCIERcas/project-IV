@@ -161,3 +161,32 @@ fn offline_snapshot_rejects_replacement_rotation_and_staleness() {
         Err(Mismatch::Revoked)
     );
 }
+
+#[test]
+fn malformed_revocation_record_must_not_silently_allow_the_key() {
+    use iv_security::checkpoint::{compare, Snapshot};
+    let reviewed = review(GOOD).unwrap();
+    for revoked_keys in [
+        &["offline-one "][..],
+        &["OFFLINE-ONE"],
+        &["old", "old"],
+        &[""],
+    ] {
+        let snapshot = Snapshot {
+            from: 100,
+            until: 200,
+            active_key: "offline-one",
+            revoked_keys,
+            release: "lab-one",
+            generation: 7,
+            payload: GOOD.as_bytes(),
+        };
+        assert!(compare(&reviewed, Some(&snapshot), 120).is_err());
+    }
+}
+
+#[test]
+fn invalid_local_edge_policy_is_denied_even_if_unused() {
+    let bad = &[("probe", "helper"), ("helper", "bad/path")];
+    assert!(validate(parse(GOOD.as_bytes()).unwrap(), 120, 7, bad).is_err());
+}

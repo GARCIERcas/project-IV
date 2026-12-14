@@ -215,6 +215,11 @@ pub fn validate<'a>(
     if edges.len() > MAX_COMPONENTS * MAX_COMPONENTS {
         return Err(Error::Size);
     }
+    for &(from, to) in edges {
+        if path::identifier(from).is_err() || path::identifier(to).is_err() || from == to {
+            return Err(Error::Relationship);
+        }
+    }
     let allowed: BTreeSet<_> = edges.iter().copied().collect();
     if allowed.len() != edges.len() {
         return Err(Error::Relationship);
