@@ -23,3 +23,12 @@ S1 requirements before implementation
 1. Bound canonical text to 65536 bytes and 64 components. Validate time, identity, dependency closure and explicit local relationships. Output only an untrusted review object. Reject ambiguous paths before object lookup. Never create an execution token.
 2. Use explicit closed capabilities scoped to individual nonzero objects. No write, process, network or loading authority. Cap sessions at 32 outstanding synthetic tickets, enforce sequence, generation and cancellation with no transport.
 3. Isolate Windows SDK source from Cargo. Prepare a job and creation attributes plus a benign token probe. Prevent live activation at the unresolved bootstrap boundary. V2–V4 must include negative and positive controls.
+
+## S1 controls and review
+
+The canonical payload and reserve frame were authored here. The frame uses Python struct little-endian packing independently of the Rust encoder in the test. SHA-256 of tracked test file bytes follows. These are fixture identities only.
+
+- review.ivm b4be294a75985b1186e001b6c636a469c1f88979a6e1c411d927500b97a9dc8e
+- reserve.hex 1a5c2106b81ce66285e457026bf2191339926e395f136d9433a387e9589e788c
+
+Manual review tightened mutation coverage for identical lines in different component blocks, made graph root uniqueness explicit and pinned LF checkout for canonical examples. Python preflight checks inventory and sample encodings independently. No compiler, signature provider, Windows test or implementation-level pass is inferred.

@@ -19,3 +19,7 @@ T10 high | unlicensed artifact or contaminated specification enters release | F1
 T11 medium | generated frames inflate results or missing clocks hide stalls | immutable raw traces, reconcile frame IDs, test missing event and duplicate samples | instrumentation bias, withhold affected metrics
 
 For each profile collect versioned policy digest, effective rights, fixture ID, expected and actual decisions, termination outcome and redacted monitor evidence. Security reviewer owns T2–T9, build reviewer T1, provenance reviewer T10, benchmark reviewer T11. Roles remain unassigned. Any failed protection reopens the corresponding blocker. Reassess on OS, driver, dependency, grant, protocol or trust-root change.
+
+## S1 residual exposure
+
+T2 and T9 remain critical release gates. An attacker controlling both snapshot and inventory can make them agree. The comparison function authenticates neither. T4 now has a pure state machine, whose controller must never reuse a session pair or select policy from a request. Unlimited session creation and transport starvation still require limits. T5 lexical checks cannot detect a hard link. T3 and T6 require externally observed process and network tests even if profile setup succeeds. No V2–V4 runtime evidence exists.

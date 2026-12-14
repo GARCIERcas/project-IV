@@ -5,10 +5,10 @@ Status during Phase 1. Owners are required roles, not assigned people. A closure
 ID | State and effect | Owner and closure evidence
 ---|---|---
 B1 | BLOCKED · GTA VI execution and Phase 9 | rights and technical reviewers, every F1 condition for identical authorized build
-B2 | UNVERIFIED · formal clean-room separation | provenance reviewer, named disjoint roles, access records, approved S0 review or independent replacement
-B3 | BLOCKED · build qualification | build owner, approved pinned compiler and Windows x64 environment, V1 and independent reproduction. No Cargo or rustc found here
-B4 | BLOCKED · trusted launch | security owner, independent root, offline freshness, immutable import closure and rollback tests including launcher bootstrap
-B5 | UNVERIFIED · sandbox, broker, device compatibility | Windows lab, V2–V4 observations, atomic handle resolution and per-device matrix
+B2 | UNVERIFIED · formal clean-room separation | provenance reviewer, named disjoint roles, access records, approved S0 and S1 review or independent replacement
+B3 | BLOCKED · build qualification | build owner, approved pinned compiler and Windows x64 environment, V1 and independent reproduction. No Cargo, rustc, MSVC or Windows SDK here. Both lock revisions unvalidated
+B4 | BLOCKED · trusted launch | security owner, independent root, offline freshness, immutable import closure and rollback tests (snapshot comparison alone is insufficient) including launcher bootstrap
+B5 | UNVERIFIED · sandbox, broker, device compatibility | Windows lab with separate live permission, V2–V4 observations, atomic handle resolution and per-device matrix
 B6 | UNVERIFIED · Blackwell and X3D profiles | hardware lab, measured adapters, topology and repeatable V7–V9 traces
 B7 | BLOCKED · external SDK integrations | dependency reviewer, versioned official documentation, exact licenses, verified inputs and redistribution approval
 B8 | BLOCKED · distribution | release owner, project license decision, SBOM, signing custody, independent builds and Phase 13 assessment

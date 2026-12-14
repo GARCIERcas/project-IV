@@ -14,3 +14,7 @@ Record package and maintainer identity, exact version and source revision, offic
 ## Reproduction boundary
 
 Follow BUILD.md. Seek bit-identical unsigned outputs on independently provisioned builders. Compare file lists, raw hashes, embedded paths, PDB IDs, PE timestamps and generated data. Document irreducible differences. Archive signed hashes separately. Vendor binaries, Windows components, signing timestamps, firmware and driver compilation cannot be claimed independently reproducible from this source. Record verified identities or exclude them.
+
+## Phase 1 delta
+
+iv-security 0.0.0 is a second local unpublished Rust package with no dependency edges. No Cargo build scripts, registry dependencies or FFI. The isolated Windows lab sources reference Windows SDK declarations and would require approved MSVC, SDK, Kernel32, Advapi32 and Userenv platform inputs. They are outside Cargo and have no build hooks. No such tools or binaries were acquired. BUILD.md records candidate versions only. Licenses, hashes, advisory checks and approval remain outstanding. Python standard-library checks are developer-side inventory tools only.

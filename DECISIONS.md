@@ -16,3 +16,10 @@ D8 | Focused input and output-only audio inside restricted runtime | some device
 D9 | Hold all game-specific work until F1 passes | synthetic results cannot answer title compatibility | scoped rights and documented execution contract
 D10 | Admit dependencies individually and compare unsigned builds | slower adoption and limited reproduction of vendor code | independent release audit
 D11 | Stage development with explicit human gates and per-profile evidence | delays integration, prevents inherited unsupported claims | ROADMAP.md exit records
+
+## Phase 1 · provisional decisions
+
+- D12 keeps pure inventory, policy and synthetic broker modules in iv-security. A single trusted address space simplifies review. Split only when transport or process ownership changes.
+- D13 uses a bounded fixed-order ASCII payload with an independent edge ceiling and no execution conversion. This excludes many real packages deliberately. Revisit only with a reviewed signature envelope and registry semantics.
+- D14 limits IPC to reservation and cancellation of synthetic resources. Session-fatal errors sacrifice availability to avoid state ambiguity. Exercise V4 before adding any transport.
+- D15 uses separate native Windows SDK lab translation units. SDK types avoid hand-maintained Rust ABI layouts. There is no C++ production dependency or Rust FFI. The cost is a separate MSVC review. Activation remains blocked by B3–B5.

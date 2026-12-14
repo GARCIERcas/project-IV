@@ -20,3 +20,17 @@ D11 | P0, D0–D10 | ROADMAP.md, TESTING.md, BLOCKERS.md, COMPATIBILITY.md, READ
 All Phase 0 files are new text in the initial Git history. Use the reviewed Git tree to identify revisions. No external code, assets or executable dependencies imported. No outside audit used as a specification. Local Git, shell, Python standard library and HTTPS reader served as inspection and authoring tools only. They are outside the shipped graph. This record is a self-report, not independent certification.
 
 For additions record a unique input ID, permitted source and section, retrieval date, immutable revision or digest where available, rights basis, author and exposure declaration, derived requirements, affected files, reviewer, approval date and test evidence. Record dependency-specific fields in DEPENDENCY_POLICY.md. Mark uncertain origins UNVERIFIED and block implementation until resolved.
+
+## Phase 1 · provisional S1
+
+P1 is the owner's explicit Phase 1 instruction, 2026-12-14 UTC. Commit 64ece21 records the local scope and original S1 handoff. No external code or excluded materials used. One author prepared the handoff and implementation. Independent review, exposure verification and approval remain UNVERIFIED.
+
+Decision | Evidence | Original artifacts
+---|---|---
+D12 | P1, S1, D0, D2 | workspace delta, policy and path modules, security design
+D13 | P1, S1, D3 | manifest and checkpoint modules, synthetic ASCII fixture, schema and mutation cases
+D14 | P1, S1, D2 | broker state machine, protocol, little-endian fixture and scoped tests
+D15 | P1, S1, M2, M3, M13–M14, W1–W3 | Windows SDK experiment source and test matrix, no binaries
+D10–D11 follow-up | local Git, PATH and inventory observations | tests/preflight.py, candidate toolchain plan, status updates and Phase 1 report
+
+The Rust and MSVC pins are proposals from the author, not verified distributions. Fixture digests identify the generated inputs only. No signing or trust-root evidence is claimed.
